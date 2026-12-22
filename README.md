@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio Editorial — Anderson Marcolino
 
-## Getting Started
+Site portfólio construído com **Next.js 16 (App Router)**, **TypeScript** e **Tailwind CSS v4**, com arquitetura editorial numerada (`01` a `06`), diagrama radial interativo em SVG, seletor de ênfase por vertente, filtros por eixo/categoria e ficha técnica de projetos em drawer acessível.
 
-First, run the development server:
+## Estrutura principal
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+src/
+├── app/
+│   ├── api/contact/route.ts   # Validação POST do formulário de contato
+│   ├── globals.css            # Design tokens editoriais, skip-link e foco acessível
+│   ├── layout.tsx             # Fontes Google (Newsreader, Plus Jakarta Sans, JetBrains Mono) + SEO pt-BR
+│   └── page.tsx               # Server Component principal
+├── components/                # Seções e componentes interativos reutilizáveis
+├── data/portfolio.ts          # Dados estruturados (fáceis de atualizar sem alterar layout)
+├── lib/accent.ts              # Mapa de cores semânticas e filtro por vertente
+└── types/portfolio.ts         # Interfaces TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Como executar localmente
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
-## Learn More
+## Deploy na Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Acesse [vercel.com/new](https://vercel.com/new) e importe este repositório (`marcolinoee/portfolio-anderson-marcolino`).
+2. Mantenha o preset automático **Next.js** (nenhuma variável de ambiente é obrigatória para o build inicial).
+3. Clique em **Deploy**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Para envio real de e-mails em produção pelo formulário (`src/app/api/contact/route.ts`), conecte um provedor como Resend, Formspree ou SMTP via variáveis de ambiente na Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Rigor e privacidade
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Este repositório não contém dados pessoais sensíveis (CPF, RG, PIS/NIT, endereço residencial, telefone, data de nascimento ou contracheques). As métricas operacionais exibem atribuição coletiva e notas metodológicas explícitas.
